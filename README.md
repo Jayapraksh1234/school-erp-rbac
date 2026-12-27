@@ -114,4 +114,3 @@ flutter build web --release --dart-define=API_BASE_URL=https://YOUR-RENDER-BACKE
 
 - [System Architecture & RBAC Deep Dive](docs/ARCHITECTURE.md)
 - [Deployment Guide (NeonDB + Render + Vercel/Netlify)](docs/DEPLOYMENT.md)
-- [Cover Letter Template](docs/COVER_LETTER_TEMPLATE.md)
