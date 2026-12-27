@@ -477,23 +477,38 @@ class _TeacherDashboardScreenState extends State<TeacherDashboardScreen> {
                                     ),
                                     DataCell(Text('${s.gradesCount}')),
                                     DataCell(
-                                      Wrap(
-                                        spacing: 6,
+                                      Row(
+                                        mainAxisSize: MainAxisSize.min,
                                         children: [
                                           TextButton(
                                             onPressed: () => _showStudentDetails(s),
+                                            style: TextButton.styleFrom(
+                                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                                            ),
                                             child: const Text('Details'),
                                           ),
+                                          const SizedBox(width: 6),
                                           OutlinedButton(
                                             onPressed: () => _markAttendance(s, 'present'),
+                                            style: OutlinedButton.styleFrom(
+                                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                                            ),
                                             child: const Text('Present'),
                                           ),
+                                          const SizedBox(width: 6),
                                           OutlinedButton(
                                             onPressed: () => _markAttendance(s, 'absent'),
+                                            style: OutlinedButton.styleFrom(
+                                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                                            ),
                                             child: const Text('Absent'),
                                           ),
+                                          const SizedBox(width: 6),
                                           ElevatedButton(
                                             onPressed: () => _showAddGradeDialog(s),
+                                            style: ElevatedButton.styleFrom(
+                                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                                            ),
                                             child: const Text('Add Grade'),
                                           ),
                                         ],
