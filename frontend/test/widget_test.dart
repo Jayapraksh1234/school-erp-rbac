@@ -6,25 +6,15 @@
 // tree, read text, and verify that the values of widget properties are correct.
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
-
-import 'package:school_erp_rbac/main.dart';
+import 'package:school_erp_rbac/core/constants/app_roles.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
-
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  test('AppRole maps backend role strings correctly', () {
+    expect(AppRole.fromString('admin'), AppRole.admin);
+    expect(AppRole.fromString('teacher'), AppRole.teacher);
+    expect(AppRole.fromString('student'), AppRole.student);
+    expect(AppRole.admin.dashboardRoute, '/admin');
+    expect(AppRole.teacher.dashboardRoute, '/teacher');
+    expect(AppRole.student.dashboardRoute, '/student');
   });
 }

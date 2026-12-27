@@ -30,6 +30,18 @@ class StudentRosterItem(BaseModel):
     id: int
     full_name: str
     email: str
+    attendance_percentage: float = 0.0
+    total_attendance_days: int = 0
+    present_days: int = 0
+    average_grade_percentage: float = 0.0
+    grades_count: int = 0
+
+
+class TeacherStatsOut(BaseModel):
+    total_classes: int
+    total_students: int
+    average_attendance_percentage: float
+    average_grade_percentage: float
 
 
 class AttendanceMarkRequest(BaseModel):
@@ -74,6 +86,22 @@ class GradeOut(BaseModel):
     max_score: float
     percentage: float
     created_at: datetime
+
+
+class TeacherStudentDetailOut(BaseModel):
+    id: int
+    full_name: str
+    email: str
+    classroom_name: str
+    subject: str
+    attendance_percentage: float
+    total_attendance_days: int
+    present_days: int
+    absent_days: int
+    late_days: int
+    average_grade_percentage: float
+    attendance_history: list[AttendanceOut]
+    grades: list[GradeOut]
 
 
 class AdminStatsOut(BaseModel):

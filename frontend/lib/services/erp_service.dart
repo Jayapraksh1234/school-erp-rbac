@@ -65,6 +65,11 @@ class ErpService {
   }
 
   // ---- Teacher ----
+  Future<TeacherStats> getTeacherStats() async {
+    final data = await _apiClient.get('/teacher/stats') as Map<String, dynamic>;
+    return TeacherStats.fromJson(data);
+  }
+
   Future<List<ClassroomModel>> getTeacherClassrooms() async {
     final data = await _apiClient.get('/teacher/classrooms') as List;
     return data.map((e) => ClassroomModel.fromJson(e as Map<String, dynamic>)).toList();
@@ -75,6 +80,13 @@ class ErpService {
     return data
         .map((e) => StudentRosterItem.fromJson(e as Map<String, dynamic>))
         .toList();
+  }
+
+  Future<TeacherStudentDetail> getStudentDetail(int classroomId, int studentId) async {
+    final data = await _apiClient.get(
+      '/teacher/classrooms/$classroomId/students/$studentId',
+    ) as Map<String, dynamic>;
+    return TeacherStudentDetail.fromJson(data);
   }
 
   Future<void> markAttendance({

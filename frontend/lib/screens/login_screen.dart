@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -14,6 +15,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
+
   bool _obscurePassword = true;
 
   @override
@@ -23,15 +25,11 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
-  void _fillDemo(String email, String password) {
-    _emailController.text = email;
-    _passwordController.text = password;
-  }
-
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
+
     await context.read<AuthProvider>().login(
-          _emailController.text,
+          _emailController.text.trim(),
           _passwordController.text,
         );
   }
@@ -55,20 +53,32 @@ class _LoginScreenState extends State<LoginScreen> {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const Icon(Icons.school_rounded, size: 48, color: Color(0xFF1E3A8A)),
+                      const Icon(
+                        Icons.school_rounded,
+                        size: 48,
+                        color: Color(0xFF1E3A8A),
+                      ),
                       const SizedBox(height: 12),
+
                       const Text(
                         'School ERP Portal',
                         textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
+
                       const SizedBox(height: 4),
+
                       const Text(
                         'Sign in to access your role-based dashboard',
                         textAlign: TextAlign.center,
                         style: TextStyle(color: Color(0xFF64748B)),
                       ),
+
                       const SizedBox(height: 24),
+
                       if (auth.error != null) ...[
                         Container(
                           padding: const EdgeInsets.all(12),
@@ -79,11 +89,15 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           child: Text(
                             auth.error!,
-                            style: TextStyle(color: Colors.red.shade900, fontSize: 13),
+                            style: TextStyle(
+                              color: Colors.red.shade900,
+                              fontSize: 13,
+                            ),
                           ),
                         ),
                         const SizedBox(height: 16),
                       ],
+
                       TextFormField(
                         controller: _emailController,
                         keyboardType: TextInputType.emailAddress,
@@ -95,13 +109,18 @@ class _LoginScreenState extends State<LoginScreen> {
                           if (value == null || value.trim().isEmpty) {
                             return 'Please enter your email.';
                           }
-                          if (!value.contains('@') || !value.contains('.')) {
+
+                          if (!value.contains('@') ||
+                              !value.contains('.')) {
                             return 'Enter a valid email address.';
                           }
+
                           return null;
                         },
                       ),
+
                       const SizedBox(height: 14),
+
                       TextFormField(
                         controller: _passwordController,
                         obscureText: _obscurePassword,
@@ -110,10 +129,14 @@ class _LoginScreenState extends State<LoginScreen> {
                           prefixIcon: const Icon(Icons.lock_outline),
                           suffixIcon: IconButton(
                             icon: Icon(
-                              _obscurePassword ? Icons.visibility_off : Icons.visibility,
+                              _obscurePassword
+                                  ? Icons.visibility_off
+                                  : Icons.visibility,
                             ),
                             onPressed: () {
-                              setState(() => _obscurePassword = !_obscurePassword);
+                              setState(() {
+                                _obscurePassword = !_obscurePassword;
+                              });
                             },
                           ),
                         ),
@@ -121,10 +144,13 @@ class _LoginScreenState extends State<LoginScreen> {
                           if (value == null || value.length < 6) {
                             return 'Password must be at least 6 characters.';
                           }
+
                           return null;
                         },
                       ),
+
                       const SizedBox(height: 20),
+
                       ElevatedButton(
                         onPressed: auth.isLoading ? null : _submit,
                         child: auth.isLoading
@@ -137,32 +163,6 @@ class _LoginScreenState extends State<LoginScreen> {
                                 ),
                               )
                             : const Text('Sign In'),
-                      ),
-                      const SizedBox(height: 24),
-                      const Text(
-                        'Quick-fill demo accounts:',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
-                      ),
-                      const SizedBox(height: 8),
-                      Wrap(
-                        alignment: WrapAlignment.center,
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: [
-                          ActionChip(
-                            label: const Text('Admin'),
-                            onPressed: () => _fillDemo('admin@schoolerp.com', 'Admin@123'),
-                          ),
-                          ActionChip(
-                            label: const Text('Teacher'),
-                            onPressed: () => _fillDemo('teacher@schoolerp.com', 'Teacher@123'),
-                          ),
-                          ActionChip(
-                            label: const Text('Student'),
-                            onPressed: () => _fillDemo('student@schoolerp.com', 'Student@123'),
-                          ),
-                        ],
                       ),
                     ],
                   ),
